@@ -49,5 +49,21 @@ namespace Hoya.Inventory.Domain.DTO
         public decimal Profit { get; set; }
         public int TotalItemSelled { get; set; }
     }
+    public class BusinessPerformanceDto
+    {
+        public decimal TotalTurnover { get; set; }
+        public decimal NetProfit { get; set; }
+        public decimal TotalExpenses { get; set; }
 
+        public int TotalExhibitions { get; set; }
+        public int OnlineOrders { get; set; }
+        public decimal OnlineSales { get; set; }
+        public decimal TotalSold { get; set; }
+
+
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+
+
+    }
 }

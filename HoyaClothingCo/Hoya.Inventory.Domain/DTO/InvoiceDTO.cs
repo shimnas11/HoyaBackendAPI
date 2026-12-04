@@ -48,6 +48,7 @@ namespace Hoya.Inventory.Domain.DTO
     public class DashboardDTO
     {
         public int TotalProducts { get; set; }
+        public decimal TotalInvested { get; set; }
         public int TotalSold { get; set; }
         public decimal Revenue { get; set; }
         public decimal Profit { get; set; }

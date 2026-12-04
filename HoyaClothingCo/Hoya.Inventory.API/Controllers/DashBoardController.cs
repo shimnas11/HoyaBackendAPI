@@ -43,5 +43,27 @@ namespace Hoya.Inventory.API.Controllers
             // Implement exhibition creation logic here
             return Ok(await _mediator.Send(new GetExhibitionOverviewQuery()));
         }
+
+        [HttpGet("GetBusinessPerformance")]
+        public async Task<IActionResult> GetBusinessPerformance(
+        [FromQuery] string period ,
+        [FromQuery] int? year = null)
+        {
+            if (period.Equals("yearly", StringComparison.OrdinalIgnoreCase)
+                && year is null)
+            {
+                return BadRequest("Year is required for yearly performance.");
+            }
+
+            try
+            {
+                var result = await _mediator.Send(new GetPerformanceOverviewQuery(period, year));
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

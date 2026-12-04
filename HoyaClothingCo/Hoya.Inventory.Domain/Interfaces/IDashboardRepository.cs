@@ -11,6 +11,7 @@ namespace Hoya.Inventory.Domain.Interfaces
     {
         Task<DashboardDTO> GetDashboardOverviewAsync();
         Task<List<HotSellingProductDTO>> GetHotSellingProductsAsync();
-        public Task<List<ExhibitionOverviewDTO>> GetExhibitionOverviewAsync();
+        Task<List<ExhibitionOverviewDTO>> GetExhibitionOverviewAsync();
+        Task<BusinessPerformanceDto> GetPerformanceOverviewAsync(string period, int? year);
     }
 }

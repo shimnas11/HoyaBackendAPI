@@ -5,7 +5,6 @@ using Hoya.Inventory.Domain.Entities;
 using Hoya.Inventory.Domain.Entities.Exhibition;
 using Hoya.Inventory.Domain.Entities.Misc;
 using Hoya.Inventory.Domain.Interfaces;
-using Hoya.Inventory.Domain.Interfaces.Masters;
 using Hoya.Inventory.Infrastructure.Mongo;
 using MongoDB.Driver;
 
@@ -17,25 +16,23 @@ namespace Hoya.Inventory.Infrastructure.Repository
         private readonly IInvoiceRepository _invoiceRepo;
         private readonly IExhibitionRepository _exhibitionRepo;
         private readonly IDamagedProductRepository _damageRepo;
-        private readonly IAdditionalExpenseRepository _additionalExpenseRepo;
         private readonly IMongoCollection<Invoice> _invoices;
         private readonly IMongoCollection<Product> _products;
-       
+        private readonly IMongoCollection<DamagedProduct> _damageProducts;
         private readonly MongoDbContext _context;
-        public DashboardRepository(MongoDbContext context, IAdditionalExpenseRepository additionalExpenseRepo,
-            IDamagedProductRepository damageRepo,IProductRepository productRepo, IInvoiceRepository invoiceRepo, IExhibitionRepository exhibitionRepo)
+        public DashboardRepository(MongoDbContext context, IDamagedProductRepository damageRepo,IProductRepository productRepo, IInvoiceRepository invoiceRepo, IExhibitionRepository exhibitionRepo)
         {
             _productRepo = productRepo;
             _invoiceRepo = invoiceRepo;
             _exhibitionRepo = exhibitionRepo;
             _damageRepo = damageRepo;
-            _additionalExpenseRepo = additionalExpenseRepo;
             _invoices = context.Database
               .GetCollection<Invoice>("Invoices");
 
             _products = context.Database
               .GetCollection<Product>("Products");
-          
+            _damageProducts = context.Database
+              .GetCollection<DamagedProduct>("DamagedProducts");
         }
 
         public async Task<DashboardDTO> GetDashboardOverviewAsync()
@@ -44,7 +41,6 @@ namespace Hoya.Inventory.Infrastructure.Repository
             var invoices = await _invoiceRepo.GetAllAsync();
             var exhibitions = await _exhibitionRepo.GetAll();
             var damageProducts = await _damageRepo.GetAllAsync();
-            var additionalExpenses = await _additionalExpenseRepo.GetAllAsync();
             var response = new DashboardDTO()
             {
                 TotalProducts = 0,
@@ -53,12 +49,10 @@ namespace Hoya.Inventory.Infrastructure.Repository
                 Revenue = 0,
                 TotalExpense = 0,
                 DamageCount=0,
-                TotalDamage = 0,
-                AdditionalAmount=0
+                TotalDamage = 0
             };
             response.TotalDamage = damageProducts.Sum(damage => damage.Quantity * damage.BuyingPrice);
             response.DamageCount = damageProducts.Sum(damage => damage.Quantity );
-            response.AdditionalAmount = additionalExpenses.Sum(expense => expense.Amount);
             products.ForEach(product =>
                    {
                        response.TotalProducts += product.Sizes.Sum(size => size.Quantity);
@@ -68,7 +62,6 @@ namespace Hoya.Inventory.Infrastructure.Repository
             invoices.ForEach(invoice =>
             {
                 response.TotalSold += invoice.Items.Sum(item => item.Quantity);
-                response.TotalProducts += invoice.Items.Sum(item => item.Quantity);
                 response.Revenue += invoice.TotalAmount;
                 response.Profit += invoice.Items.Sum(item =>
                 {
@@ -103,7 +96,7 @@ namespace Hoya.Inventory.Infrastructure.Repository
          Revenue = g.Sum(x => x.Quantity * x.Price)
      })
      .OrderByDescending(x => x.Revenue)
-     .Take(5)
+     .Take(10)
      .ToList();
         return topRevenueProducts;
         }

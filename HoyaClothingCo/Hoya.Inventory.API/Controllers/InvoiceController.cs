@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hoya.Inventory.API.Controllers
 {
-    [Route("api/invoice")]
+    [Route("api/[controller]")]
     [ApiController]
     [Authorize]
     public class InvoiceController : ControllerBase
@@ -28,7 +28,7 @@ namespace Hoya.Inventory.API.Controllers
         public async Task<IActionResult> Create([FromBody] InvoiceRequestDto request)
         {
 
-            if (!ModelState.IsValid)
+            if(!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
@@ -49,17 +49,6 @@ namespace Hoya.Inventory.API.Controllers
 
         }
 
-
-
-        [HttpGet("{id}")]  
-        public async Task<IActionResult> Get(string id)
-        {
-
-            var result = await _mediator.Send(new GetInvoiceDetailsQuery(id));
-            return Ok(result);
-
-        }
-
         [HttpPost("return/{invoiceId}")]
         public async Task<IActionResult> Return(string invoiceId, [FromBody] ReturnOrderDTO returnOrder)
         {
@@ -68,7 +57,5 @@ namespace Hoya.Inventory.API.Controllers
             return Ok(result);
 
         }
-
-        
     }
 }

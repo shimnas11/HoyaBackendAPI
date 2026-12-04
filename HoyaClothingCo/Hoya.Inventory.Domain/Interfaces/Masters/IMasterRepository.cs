@@ -1,4 +1,9 @@
-﻿using Hoya.Inventory.Domain.DTO;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Hoya.Inventory.Domain.Entities.Masters;
 
 namespace Hoya.Inventory.Domain.Interfaces.Masters
 {
@@ -6,5 +11,4 @@ namespace Hoya.Inventory.Domain.Interfaces.Masters
     {
         Task<MasterDto> GetAllAsync();
     }
-
 }

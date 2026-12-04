@@ -11,7 +11,5 @@ namespace Hoya.Inventory.Domain.Interfaces
     {
        Task AddAsync(string email, string password);
        Task<User> GetAsync(string email);
-
-        Task<Customer> GetCustomerAsync(string emailOrPhone);
     }
 }

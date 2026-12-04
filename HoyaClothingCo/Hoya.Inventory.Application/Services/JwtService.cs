@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
-using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,70 +13,53 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Hoya.Inventory.Application.Services
 {
-    // ... existing code ...
 
     public class JwtService : IJwtService
     {
         private readonly IConfiguration _config;
         private readonly IUserRepository _userRepository;
-        private readonly IOtpStore _otpStore;
-        private readonly HttpClient _httpClient;
 
-        public JwtService(
-            IConfiguration config,
-            IUserRepository userRepository,
-            IOtpStore otpStore,
-            HttpClient httpClient // Inject HttpClient
-        )
+        public JwtService(IConfiguration config, IUserRepository userRepository)
         {
             _config = config;
             _userRepository = userRepository;
-            _otpStore = otpStore;
-            _httpClient = httpClient;
         }
 
-        public async Task<string> GenerateOtpAsync(string emailOrPhone)
+        public async Task AddUserAsync(string email, string password)
         {
-            var user = await _userRepository.GetCustomerAsync(emailOrPhone);
-            if (user == null)
-            {
-                throw new Exception("User not found.");
-            }
-
-            var otp = new Random().Next(100000, 999999).ToString();
-            _otpStore.StoreOtp(emailOrPhone, otp);
-
-            // Send OTP via MSG91
-            await SendOtpViaMsg91Async(user.Phone, otp);
-
-            return otp;
+            await _userRepository.AddAsync(email, password);
         }
 
-        private async Task SendOtpViaMsg91Async(string mobile, string otp)
+        public string GenerateToken(string userId, string email)
         {
-            var request = new HttpRequestMessage
+            var claims = new[]
             {
-                Method = HttpMethod.Post,
-                RequestUri = new Uri($"https://control.msg91.com/api/v5/otp?template_id=YOUR_TEMPLATE_ID&mobile={mobile}"),
-                Headers =
-                {
-                    { "authkey", "YOUR_MSG91_AUTHKEY" },
-                },
-                Content = new StringContent($"{{\"Param1\": \"{otp}\"}}")
-                {
-                    Headers =
-                    {
-                        ContentType = new MediaTypeHeaderValue("application/json")
-                    }
-                }
-            };
+            new Claim(ClaimTypes.NameIdentifier, userId),
+            new Claim(ClaimTypes.Email, email)
+        };
 
-            using var response = await _httpClient.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-            var body = await response.Content.ReadAsStringAsync();
-            Console.WriteLine(body);
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_config["Jwt:Key"])
+            );
+
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: _config["Jwt:Issuer"],
+                audience: _config["Jwt:Audience"],
+                claims: claims,
+                expires: DateTime.Now.AddMinutes(
+                    Convert.ToDouble(_config["Jwt:DurationInMinutes"])
+                ),
+                signingCredentials: creds
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-        // ... rest of your code ...
+        public async Task<User> GetUser(string email)
+        {
+            return await _userRepository.GetAsync(email);
+        }
     }
 }

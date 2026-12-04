@@ -17,9 +17,9 @@ namespace Hoya.Inventory.Application.BusinessLogic.Masters
             _repo = repo;
         }
 
-        public  Task<MasterDto> Handle(GetMasterQuery request, CancellationToken cancellationToken)
+        public Task<MasterDto> Handle(GetMasterQuery request, CancellationToken cancellationToken)
         {
-            return  _repo.GetAllAsync();
+            return _repo.GetAllAsync();
         }
     }
 }

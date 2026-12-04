@@ -1,4 +1,6 @@
-﻿using Hoya.Inventory.Domain.DTO;
+﻿using Hoya.Inventory.Application.DTOs;
+using Hoya.Inventory.Domain.DTO;
+using Hoya.Inventory.Domain.Entities.Masters;
 using Hoya.Inventory.Domain.Enums;
 using Hoya.Inventory.Domain.Interfaces.Masters;
 
@@ -16,7 +18,7 @@ namespace Hoya.Inventory.Infrastructure.Repository.Masters
                 .Select(x => x.ToString())
                 .ToList();
 
-            var materialTypes = Enum.GetValues<MaterialType>()
+            var materialTypes = Enum.GetValues<Domain.Enums.MaterialType>()
                 .Select(x => x.ToString())
                 .ToList();
 

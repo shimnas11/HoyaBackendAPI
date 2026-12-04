@@ -1,7 +1,7 @@
 ﻿using Hoya.Inventory.Domain.Entities;
-using Hoya.Inventory.Domain.Enums;
 using Hoya.Inventory.Domain.Interfaces;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using ZstdSharp;
 
 namespace Hoya.Inventory.Application.BusinessLogic.Products
@@ -32,10 +32,7 @@ namespace Hoya.Inventory.Application.BusinessLogic.Products
             var product = new Domain.Entities.Product(request.name,request.code, request.color,request.cost,request.sellingPrice,request.userId);
             product.AddSizes(sizes);
             product.SetDescription(request.description);
-            product.UpdateAdditionalType(
-                Enum.Parse<MaterialType>(request.materialType) ,
-                Enum.Parse<SetType>(request.setType),
-                Enum.Parse<WorkType>(request.workType));
+            //product.SetAdditionalDetails(request.setType, request.workType, request.materialType);
 
 
             await _repo.AddAsync(product);

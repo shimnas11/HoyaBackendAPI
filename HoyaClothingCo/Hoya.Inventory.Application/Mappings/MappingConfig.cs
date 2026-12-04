@@ -20,24 +20,20 @@ namespace Hoya.Inventory.Application.Mappings
 
             config.NewConfig<ProductRequestDto, CreateProductCommand>()
                 .Map(dest => dest.name, src => src.Name)
+                .Map(dest => dest.description, src => src.Description)
                 .Map(dest => dest.code, src => src.Code)
                 .Map(dest => dest.color, src => src.Color)
                 .Map(dest => dest.cost, src => src.Cost)
-                    .Map(dest => dest.workType, src => src.Worktype)
-               .Map(dest => dest.setType, src => src.SetType)
-               .Map(dest => dest.materialType, src => src.MaterialType)
                 .Map(dest => dest.sellingPrice, src => src.SellingPrice)
                 .Map(dest => dest.sizes, src => src.Sizes);
 
             config.NewConfig<ProductUpdateRequestDto, UpdateProductCommand>()
                .Map(dest => dest.Id, src => src.Id)
                .Map(dest => dest.name, src => src.Name)
+               .Map(dest => dest.description, src => src.Description)
                .Map(dest => dest.code, src => src.Code)
                .Map(dest => dest.color, src => src.Color)
                .Map(dest => dest.cost, src => src.Cost)
-               .Map(dest => dest.workType, src => src.Worktype)
-               .Map(dest => dest.setType, src => src.SetType)
-               .Map(dest => dest.materialType, src => src.MaterialType)
                .Map(dest => dest.sellingPrice, src => src.SellingPrice)
                .Map(dest => dest.sizes, src => src.Sizes);
 
@@ -75,19 +71,13 @@ namespace Hoya.Inventory.Application.Mappings
             config.NewConfig<CategoryCreateDTO, CreateCategoryCommand>()
             .Map(dest => dest.name, src => src.Name);
 
-            config.NewConfig<CreateDamageDto, MarkProductDamagedCommand>()
+            config.NewConfig< CreateDamageDto, MarkProductDamagedCommand>()
             .Map(dest => dest.ProductId, src => src.ProductId)
             .Map(dest => dest.Size, src => src.Size)
             .Map(dest => dest.Quantity, src => src.Quantity)
             .Map(dest => dest.Reason, src => src.Reason)
             .Map(dest => dest.Remarks, src => src.Remarks)
             .Map(dest => dest.adjustmentType, src => src.AdjustmentType);
-
-            config.NewConfig<CreateAdditionalExpenseDTO, CreateAdditionalExpenseCommand>()
-           .Map(dest => dest.expenseName, src => src.ExpenseName)
-           .Map(dest => dest.remarks, src => src.Remarks)
-           .Map(dest => dest.amount, src => src.Amount);
-
 
 
         }

@@ -37,4 +37,33 @@
             Quantity -= quantity;
         }
     }
+
+    public class ProductImage:AggregateRoot
+    {
+        public string ImageUrl { get; private set; }
+
+        public bool IsPrimary { get; private set; }
+
+        public int SortOrder { get; private set; }
+        protected ProductImage() { }
+
+        public ProductImage(string imageUrl, bool isPrimary, int sortOrder)
+        {
+            ImageUrl = imageUrl;
+            IsPrimary = isPrimary;
+            SortOrder = sortOrder;
+        }
+
+        public void Update(string imageUrl, bool isPrimary, int sortOrder)
+        {
+            ImageUrl = imageUrl;
+            IsPrimary = isPrimary;
+            SortOrder = sortOrder;
+        }
+
+        public void SetPrimary(bool isPrimary)
+        {
+            IsPrimary = isPrimary;
+        }
+    }
 }

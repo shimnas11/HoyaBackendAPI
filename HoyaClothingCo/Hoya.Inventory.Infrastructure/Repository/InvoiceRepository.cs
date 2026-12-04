@@ -13,7 +13,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
-using InvoiceProductDto = Hoya.Inventory.Domain.DTO.InvoiceProductDto;
 
 namespace Hoya.Inventory.Infrastructure.Repository
 {
@@ -127,7 +126,7 @@ namespace Hoya.Inventory.Infrastructure.Repository
             {
                 productLookup.TryGetValue(item.ProductId, out var product);
 
-                return new InvoiceProductDto
+                return new Domain.DTO.InvoiceProductDto
                 {
                     ProductId = item.ProductId,
                     ProductName = product?.Name ?? "Unknown Product",
@@ -152,7 +151,6 @@ namespace Hoya.Inventory.Infrastructure.Repository
                 Items = invoiceProducts.ToList()
             };
         }
-
 
 
         public async Task ReturnItemsAsync(string invoiceId, ReturnOrderDTO returnOrder)

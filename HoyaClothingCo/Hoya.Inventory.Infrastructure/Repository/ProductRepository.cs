@@ -36,8 +36,8 @@ namespace Hoya.Inventory.Infrastructure.Repository
             _collection = context.Database
                 .GetCollection<Product>("Products");
             _environment = environment;
-             webRootPath = _environment.WebRootPath
-                   ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+            webRootPath = _environment.WebRootPath
+                  ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
             if (string.IsNullOrWhiteSpace(webRootPath))
             {
                 webRootPath = Path.Combine(
@@ -94,39 +94,39 @@ namespace Hoya.Inventory.Infrastructure.Repository
             return await _collection.Find(x => x.Id == id).FirstOrDefaultAsync();
         }
 
-        public async Task<ProductDto> GetShopProductAsync(string id)
-        {
-            var product = await _collection.Find(x => x.Id == id).FirstOrDefaultAsync();
-            if (product != null)
-            {
-               
-            
-                var productDto = new ProductDto
-                {
-                    Id = product.Id,
-                    Name = product.Name,
-                    Code = product.Code,
-                    Description = product.Description,
-                    SellingPrice = product.SellingPrice,
-                    Sizes = product.Sizes.ToList().Select(x => new ProductSizeDto
-                    {
-                        Size = x.Size,
-                        Quantity = x.Quantity
-                    }).ToList(),
-                    Images = product.Images.Select(x => new ProductImageDto
-                    {
-                        ImageUrl = ( x.ImageUrl),
-                        IsPrimary = x.IsPrimary,
-                        SortOrder = x.SortOrder
-                    }).ToList()
-                };
-                return productDto;
-            }
-            else
-            {
-                return null;
-            }
-        }
+        //public async Task<ProductDto> GetShopProductAsync(string id)
+        //{
+        //    var product = await _collection.Find(x => x.Id == id).FirstOrDefaultAsync();
+        //    if (product != null)
+        //    {
+
+
+        //        var productDto = new ProductDto
+        //        {
+        //            Id = product.Id,
+        //            Name = product.Name,
+        //            Code = product.Code,
+        //            Description = product.Description,
+        //            SellingPrice = product.SellingPrice,
+        //            Sizes = product.Sizes.ToList().Select(x => new ProductSizeDto
+        //            {
+        //                Size = x.Size,
+        //                Quantity = x.Quantity
+        //            }).ToList(),
+        //            Images = product.Images.Select(x => new ProductImageDto
+        //            {
+        //                ImageUrl = (x.ImageUrl),
+        //                IsPrimary = x.IsPrimary,
+        //                SortOrder = x.SortOrder
+        //            }).ToList()
+        //        };
+        //        return productDto;
+        //    }
+        //    else
+        //    {
+        //        return null;
+        //    }
+        //}
 
         public async Task<bool> IsExist(string name, string code)
         {
@@ -142,7 +142,7 @@ namespace Hoya.Inventory.Infrastructure.Repository
             if (files == null || files.Count == 0)
                 return result;
 
-           
+
             var uploadPath = Path.Combine(
                 webRootPath,
                 "images",
@@ -204,37 +204,37 @@ namespace Hoya.Inventory.Infrastructure.Repository
             await _collection.ReplaceOneAsync(filter, product);
         }
 
-        public async Task<List<ProductDto>> GetAllShopProductsAsync()
-        {
-            var productDtos = new List<ProductDto>();
-            var results = await _collection.Find(x => x.IsActive && !x.IsDeleted)
-                .ToListAsync();
-            foreach (var item in results)
-            {
-                if (item.Sizes.Count > 0)
-                {
-                    return productDtos = results.Select(product => new ProductDto
-                    {
-                        Id = product.Id,
-                        Name = product.Name,
-                        Code = product.Code,
-                        Description = product.Description,
-                        SellingPrice = product.SellingPrice,
-                        Sizes = product.Sizes.ToList().Select(x => new ProductSizeDto
-                        {
-                            Size = x.Size,
-                            Quantity = x.Quantity
-                        }).ToList(),
-                        Images = product.Images.Select(x => new ProductImageDto
-                        {
-                            ImageUrl =  (x.ImageUrl),
-                            IsPrimary = x.IsPrimary,
-                            SortOrder = x.SortOrder
-                        }).ToList()
-                    }).ToList();
-                }
-            }
-            return productDtos;
-        }
+        //public async Task<List<ProductDto>> GetAllShopProductsAsync()
+        //{
+        //    var productDtos = new List<ProductDto>();
+        //    var results = await _collection.Find(x => x.IsActive && !x.IsDeleted)
+        //        .ToListAsync();
+        //    foreach (var item in results)
+        //    {
+        //        if (item.Sizes.Count > 0)
+        //        {
+        //            return productDtos = results.Select(product => new ProductDto
+        //            {
+        //                Id = product.Id,
+        //                Name = product.Name,
+        //                Code = product.Code,
+        //                Description = product.Description,
+        //                SellingPrice = product.SellingPrice,
+        //                Sizes = product.Sizes.ToList().Select(x => new ProductSizeDto
+        //                {
+        //                    Size = x.Size,
+        //                    Quantity = x.Quantity
+        //                }).ToList(),
+        //                Images = product.Images.Select(x => new ProductImageDto
+        //                {
+        //                    ImageUrl = (x.ImageUrl),
+        //                    IsPrimary = x.IsPrimary,
+        //                    SortOrder = x.SortOrder
+        //                }).ToList()
+        //            }).ToList();
+        //        }
+        //    }
+        //    return productDtos;
+        //}
     }
 }

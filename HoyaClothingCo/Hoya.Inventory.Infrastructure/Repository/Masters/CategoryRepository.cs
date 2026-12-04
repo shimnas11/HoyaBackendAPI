@@ -31,4 +31,5 @@ namespace Hoya.Inventory.Infrastructure.Repository.Masters
             throw new NotImplementedException();
         }
     }
-    }
+
+}

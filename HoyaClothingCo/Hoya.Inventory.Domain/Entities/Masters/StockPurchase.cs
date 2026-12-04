@@ -21,29 +21,18 @@ namespace Hoya.Inventory.Domain.Entities.Masters
         public string? Remarks { get; set; }
     }
 
+    public class MasterDto
+    {
+        public List<string> MaterialTypes { get; set; } = new();
+        public List<string> SetTypes { get; set; } = new();
+        public List<string> WorkTypes { get; set; } = new();
+    }
     public class Category : AggregateRoot
     {
         public string Name { get; set; }
         public Category(string name)
         {
             Name = name;
-        }
-    }
-
-    public class AdditionalExpense : AggregateRoot
-    {
-        public string ExpenseName { get; set; }
-        public decimal Amount { get; set; }
-        public string Remark { get; set; }
-        public string UserId { get; set; }
-        public AdditionalExpense(string name, decimal amount, string remark, string userId) : base(userId)
-        {
-            Id = Guid.NewGuid().ToString();
-            ExpenseName = name;
-            Amount = amount;
-            Remark = remark;
-            Activate("");
-            UserId = userId;
         }
     }
     public class MaterialType : AggregateRoot

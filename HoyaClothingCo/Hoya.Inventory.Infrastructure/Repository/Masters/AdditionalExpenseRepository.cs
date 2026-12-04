@@ -1,5 +1,6 @@
 ﻿using Hoya.Inventory.Domain.Configurations;
 using Hoya.Inventory.Domain.Entities.Masters;
+using Hoya.Inventory.Domain.Entities.Misc;
 using Hoya.Inventory.Domain.Interfaces.Masters;
 using Hoya.Inventory.Infrastructure.Mongo;
 using Microsoft.Extensions.Options;

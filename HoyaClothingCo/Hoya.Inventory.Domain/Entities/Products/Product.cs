@@ -12,17 +12,14 @@ namespace Hoya.Inventory.Domain.Entities
 
 
         public string Name { get; private set; }
-        public string Description { get; private set; }
         public string Code { get; private set; }
+        public string Description { get; private set; }
         public string Color { get; private set; }
         public decimal Cost { get; private set; }
         public decimal SellingPrice { get; private set; }
-
-        public MaterialType MaterialType { get; private set; } = MaterialType.Rayon;
-
-        public SetType SetType { get; private set; } = SetType.TopOnly;
-
-        public WorkType WorkType { get; private set; } = WorkType.None;
+        public int MaterialType { get; private set; }
+        public int SetType { get; private set; }
+        public int WorkType { get; private set; }
 
         // MongoDB will map this field
         [BsonElement("sizes")]
@@ -35,9 +32,12 @@ namespace Hoya.Inventory.Domain.Entities
         // Computed property (not persisted)
         [BsonIgnore]
         public int TotalQuantity => _sizes.Sum(s => s.Quantity);
-
         [BsonElement("images")]
-        public List<ProductImage> Images { get; private set; } = new();
+        private List<ProductImage> _images = new();
+
+        // Exposed as read-only
+        [BsonIgnore]
+        public IReadOnlyCollection<ProductImage> Images => _images.AsReadOnly();
 
         // MongoDB needs this
         protected Product() : base() { }
@@ -52,24 +52,17 @@ namespace Hoya.Inventory.Domain.Entities
             SellingPrice = sellingPrice;
             Code = code;
         }
-
         public void SetDescription(string description)
         {
             Description = description;
         }
 
-        public void AddImages(IEnumerable<ProductImage> images)
+        public void SetAdditionalDetails(int setType, int workType, int materialType)
         {
-            foreach (var item in images)
-            {
-                Images.Add(new ProductImage(
-            item.ImageUrl,
-            item.IsPrimary,
-            item.SortOrder
-                ));
-            }
+            SetType = setType;
+            WorkType = workType;
+            MaterialType = materialType;
         }
-
         public void AddSizes(List<ProductSize> productSizes)
         {
             foreach (var item in productSizes)
@@ -123,13 +116,5 @@ namespace Hoya.Inventory.Domain.Entities
                 }
             }
         }
-
-        public void UpdateAdditionalType(MaterialType materialType, SetType setType, WorkType workType)
-        {
-            MaterialType = materialType;
-            SetType = setType;
-            WorkType = workType;
-        }
-
     }
 }

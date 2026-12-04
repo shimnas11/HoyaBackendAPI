@@ -49,4 +49,5 @@ namespace Hoya.Inventory.Domain.DTO
         public decimal Profit { get; set; }
         public int TotalItemSelled { get; set; }
     }
+
 }

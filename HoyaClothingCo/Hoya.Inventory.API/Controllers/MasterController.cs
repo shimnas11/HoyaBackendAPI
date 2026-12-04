@@ -9,19 +9,19 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hoya.Inventory.API.Controllers
 {
-    [Route("api/Masters")]
+    [Route("api/masters")]
     [ApiController]
     [Authorize]
-    public class MastersController : ControllerBase
+    public class MasterController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public MastersController(IMediator mediator)
+        public MasterController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpPost("Catagory")]
+        [HttpPost]
         public async Task<IActionResult> Create([FromBody] CategoryCreateDTO request)
         {
 
@@ -32,7 +32,7 @@ namespace Hoya.Inventory.API.Controllers
 
         }
 
-        [HttpGet("Catagory")]
+        [HttpGet]
         public async Task<IActionResult> Get()
         {
             var result = await _mediator.Send(new GetProductQuery());
@@ -61,5 +61,6 @@ namespace Hoya.Inventory.API.Controllers
         {
             return Ok(await _mediator.Send(new GetMasterQuery()));
         }
+
     }
 }

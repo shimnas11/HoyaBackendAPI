@@ -1,7 +1,6 @@
 ﻿using System.Drawing;
 using System.Xml.Linq;
 using Hoya.Inventory.Domain.Entities;
-using Hoya.Inventory.Domain.Enums;
 using Hoya.Inventory.Domain.Interfaces;
 using MediatR;
 
@@ -40,10 +39,7 @@ namespace Hoya.Inventory.Application.BusinessLogic.Products
                     product.RemoveSize(item.Size);
                 }
             }
-            product.UpdateAdditionalType(
-               Enum.Parse<MaterialType>(request.materialType),
-               Enum.Parse<SetType>(request.setType),
-               Enum.Parse<WorkType>(request.workType));
+
             // 3️⃣ Update product fields
             product.UpdateDetails(request.name, request.code,request.color, request.cost, request.sellingPrice);
 

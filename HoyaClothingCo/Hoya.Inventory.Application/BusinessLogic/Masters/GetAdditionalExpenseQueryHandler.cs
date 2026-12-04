@@ -1,4 +1,5 @@
 ﻿using Hoya.Inventory.Domain.Entities.Masters;
+using Hoya.Inventory.Domain.Entities.Misc;
 using Hoya.Inventory.Domain.Interfaces.Masters;
 using MediatR;
 

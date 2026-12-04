@@ -1,33 +1,6 @@
 ﻿namespace Hoya.Inventory.Domain.Enums
 {
-
-    public enum WorkType
-    {
-        None,
-        Chikankari,
-        Jaipuri,
-        Embroidery,
-        Printed,
-        BlockPrint,
-        HandWork,
-        Unstitched,
-        Zari,
-        Aari,
-        Other
-    }
-    public enum SetType
-    {
-        TopOnly,
-        ShortKurtiOnly,
-        BottomOnly,
-        DupattaOnly,
-        TwoPC,
-        ThreePC,
-        FourPC,
-        FullSet,
-        Saree,
-        Other
-    }
+    using System.ComponentModel.DataAnnotations;
     public enum MaterialType
     {
         Cotton,
@@ -47,4 +20,31 @@
         Other
     }
 
+    public enum SetType
+    {
+        TopOnly,
+        ShortKurtiOnly,
+        BottomOnly,
+        DupattaOnly,
+        TwoPC,
+        ThreePC,
+        FourPC,
+        FullSet,
+        Saree,
+        Other
+    }
+    public enum WorkType
+    {
+        None,
+        Chikankari,
+        Jaipuri,
+        Embroidery,
+        Printed,
+        BlockPrint,
+        HandWork,
+        Unstitched,
+        Zari,
+        Aari,
+        Other
+    }
 }

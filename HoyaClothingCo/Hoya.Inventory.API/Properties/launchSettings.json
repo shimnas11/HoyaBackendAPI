@@ -4,8 +4,8 @@
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
-      "applicationUrl": "http://localhost:36242",
-      "sslPort": 44368
+        "applicationUrl": "http://localhost:36242/",
+        "sslPort": 44368
     }
   },
   "profiles": {
@@ -32,7 +32,7 @@
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
-      "launchUrl": "api/products",
+      "launchUrl": "api/auth/healthcheck",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

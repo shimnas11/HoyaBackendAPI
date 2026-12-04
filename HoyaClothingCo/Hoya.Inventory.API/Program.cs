@@ -59,7 +59,10 @@ builder.Services.AddScoped<IExhibitionRepository, ExhibitionRepository>();
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IDamagedProductRepository, DamagedProductRepository>();
+builder.Services.AddScoped<IAdditionalExpenseRepository, AdditionalExpenseRepository>();
+builder.Services.AddScoped<IMasterRepository, MasterRepository>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IOtpStore, InMemoryOtpStore>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -82,10 +85,10 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(key)
     };
 });
-
 builder.Services.AddAuthorization();
 //builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 var app = builder.Build();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();

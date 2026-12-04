@@ -12,10 +12,17 @@ namespace Hoya.Inventory.Domain.Entities
 
 
         public string Name { get; private set; }
+        public string Description { get; private set; }
         public string Code { get; private set; }
         public string Color { get; private set; }
         public decimal Cost { get; private set; }
         public decimal SellingPrice { get; private set; }
+
+        public MaterialType MaterialType { get; private set; } = MaterialType.Rayon;
+
+        public SetType SetType { get; private set; } = SetType.TopOnly;
+
+        public WorkType WorkType { get; private set; } = WorkType.None;
 
         // MongoDB will map this field
         [BsonElement("sizes")]
@@ -29,6 +36,9 @@ namespace Hoya.Inventory.Domain.Entities
         [BsonIgnore]
         public int TotalQuantity => _sizes.Sum(s => s.Quantity);
 
+        [BsonElement("images")]
+        public List<ProductImage> Images { get; private set; } = new();
+
         // MongoDB needs this
         protected Product() : base() { }
 
@@ -41,6 +51,23 @@ namespace Hoya.Inventory.Domain.Entities
             Cost = cost;
             SellingPrice = sellingPrice;
             Code = code;
+        }
+
+        public void SetDescription(string description)
+        {
+            Description = description;
+        }
+
+        public void AddImages(IEnumerable<ProductImage> images)
+        {
+            foreach (var item in images)
+            {
+                Images.Add(new ProductImage(
+            item.ImageUrl,
+            item.IsPrimary,
+            item.SortOrder
+                ));
+            }
         }
 
         public void AddSizes(List<ProductSize> productSizes)
@@ -71,7 +98,7 @@ namespace Hoya.Inventory.Domain.Entities
             _sizes.Remove(sizeToRemove);
         }
 
-        public void UpdateDetails(string name,string code, string color, decimal cost, decimal sellingPrice)
+        public void UpdateDetails(string name, string code, string color, decimal cost, decimal sellingPrice)
         {
             Name = name;
             Color = color;
@@ -96,5 +123,13 @@ namespace Hoya.Inventory.Domain.Entities
                 }
             }
         }
+
+        public void UpdateAdditionalType(MaterialType materialType, SetType setType, WorkType workType)
+        {
+            MaterialType = materialType;
+            SetType = setType;
+            WorkType = workType;
+        }
+
     }
 }

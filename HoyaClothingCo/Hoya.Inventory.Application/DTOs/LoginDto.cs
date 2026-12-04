@@ -6,5 +6,14 @@ using System.Threading.Tasks;
 
 namespace Hoya.Inventory.Application.DTOs
 {
-  
+    public class CustomerLoginRequest
+    {
+        public string EmailOrPhone { get; set; }
+    }
+
+    public class ValidateOtpRequest
+    {
+        public string EmailOrPhone { get; set; }
+        public string Otp { get; set; }
+    }
 }

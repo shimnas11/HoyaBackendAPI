@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using InvoiceProductDto = Hoya.Inventory.Domain.DTO.InvoiceProductDto;
 
 namespace Hoya.Inventory.Infrastructure.Repository
 {
@@ -101,10 +102,57 @@ namespace Hoya.Inventory.Infrastructure.Repository
             return await GetInvoiceDetails(invoices);
         }
 
-        public Task<Invoice> GetInvoiceByIdAsync(string id)
+        public async Task<InvoiceDetailDto?> GetInvoiceByIdAsync(string id)
         {
-            throw new NotImplementedException();
+            var invoice = await _invoices
+                .Find(i => i.Id == id)
+                .FirstOrDefaultAsync();
+
+            if (invoice == null)
+                return null;
+
+            // Get products from invoice
+            var productIds = invoice.Products
+                .Select(x => x.ProductId)
+                .Distinct()
+                .ToList();
+
+            var products = await _products
+                .Find(p => productIds.Contains(p.Id))
+                .ToListAsync();
+
+            var productLookup = products.ToDictionary(x => x.Id);
+
+            var invoiceProducts = invoice.Products.Select(item =>
+            {
+                productLookup.TryGetValue(item.ProductId, out var product);
+
+                return new InvoiceProductDto
+                {
+                    ProductId = item.ProductId,
+                    ProductName = product?.Name ?? "Unknown Product",
+                    Size = item.Size,
+                    Color = product.Color,
+                    Code = product.Code,
+                    Quantity = item.Quantity,
+                    Price = item.Amount,
+                    TotalAmount = item.Quantity * item.Amount
+                };
+            }).ToList();
+
+            return new InvoiceDetailDto
+            {
+                Id = invoice.Id,
+                InvoiceNumber = invoice.ReferenceId,
+                InvoiceDate = invoice.CreatedAt,
+                TotalAmount = invoice.TotalAmount,
+                DiscountAmount = invoice.Discount,
+                PaymentMode = invoice.PaymentMode,
+                ExhibitionId = invoice.ExhibitionId,
+                Items = invoiceProducts.ToList()
+            };
         }
+
 
 
         public async Task ReturnItemsAsync(string invoiceId, ReturnOrderDTO returnOrder)

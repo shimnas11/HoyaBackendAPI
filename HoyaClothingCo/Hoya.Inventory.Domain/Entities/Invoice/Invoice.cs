@@ -46,7 +46,7 @@ namespace Hoya.Inventory.Domain.Entities
             }
 
             TotalItems = Products.Sum(s => s.Quantity);
-            TotalAmount = Products.Sum(s => s.Amount);
+            TotalAmount = Products.Sum(s => s.Amount*s.Quantity);
             Status = "Created";
         }
 

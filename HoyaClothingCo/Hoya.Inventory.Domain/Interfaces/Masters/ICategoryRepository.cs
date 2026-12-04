@@ -14,4 +14,5 @@ namespace Hoya.Inventory.Domain.Interfaces.Masters
         Task AddAsync(Category catagory);
         Task<List<Category>> GetAllAsync();
     }
-}
+
+    }

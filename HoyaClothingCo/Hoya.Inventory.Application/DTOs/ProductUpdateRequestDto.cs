@@ -29,4 +29,11 @@
         public string AdjustmentType { get; set; } 
     }
 
+    public class CreateAdditionalExpenseDTO
+    {
+        public string ExpenseName { get; set; }
+        public string Remarks { get; set; }
+        public decimal Amount { get; set; }
+    }
+
 }

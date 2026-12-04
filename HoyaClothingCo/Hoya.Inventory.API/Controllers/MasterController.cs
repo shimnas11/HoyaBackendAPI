@@ -9,19 +9,19 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Hoya.Inventory.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Masters")]
     [ApiController]
     [Authorize]
-    public class MasterController : ControllerBase
+    public class MastersController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public MasterController(IMediator mediator)
+        public MastersController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpPost]
+        [HttpPost("Catagory")]
         public async Task<IActionResult> Create([FromBody] CategoryCreateDTO request)
         {
 
@@ -32,12 +32,34 @@ namespace Hoya.Inventory.API.Controllers
 
         }
 
-        [HttpGet]
+        [HttpGet("Catagory")]
         public async Task<IActionResult> Get()
         {
             var result = await _mediator.Send(new GetProductQuery());
             return Ok(result);
         }
 
+        [HttpPost("AdditionalExpenses")]
+        public async Task<IActionResult> AdditionalExpenses([FromBody] CreateAdditionalExpenseDTO request)
+        {
+
+            var command = request.Adapt<CreateAdditionalExpenseCommand>();
+
+            var id = await _mediator.Send(command);
+            return Ok(id);
+
+        }
+
+        [HttpGet("GetAdditionalExpenses")]
+        public async Task<IActionResult> GetAdditionalExpenses()
+        {
+            return Ok(await _mediator.Send(new GetAdditionalExpenseQuery()));
+        }
+
+        [HttpGet("GetMasterList")]
+        public async Task<IActionResult> GetMasterList()
+        {
+            return Ok(await _mediator.Send(new GetMasterQuery()));
+        }
     }
 }

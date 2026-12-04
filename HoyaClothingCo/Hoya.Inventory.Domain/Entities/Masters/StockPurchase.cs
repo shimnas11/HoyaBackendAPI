@@ -29,6 +29,23 @@ namespace Hoya.Inventory.Domain.Entities.Masters
             Name = name;
         }
     }
+
+    public class AdditionalExpense : AggregateRoot
+    {
+        public string ExpenseName { get; set; }
+        public decimal Amount { get; set; }
+        public string Remark { get; set; }
+        public string UserId { get; set; }
+        public AdditionalExpense(string name, decimal amount, string remark, string userId) : base(userId)
+        {
+            Id = Guid.NewGuid().ToString();
+            ExpenseName = name;
+            Amount = amount;
+            Remark = remark;
+            Activate("");
+            UserId = userId;
+        }
+    }
     public class MaterialType : AggregateRoot
     {
         public string Name { get; set; }

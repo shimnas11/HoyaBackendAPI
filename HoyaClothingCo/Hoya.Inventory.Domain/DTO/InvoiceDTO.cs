@@ -20,8 +20,23 @@ namespace Hoya.Inventory.Domain.DTO
         public string Status { get; set; }
 
         public List<InvoiceItemDto> Items { get; set; } = new();
+       
     }
+    public class InvoiceDetailDto
+    {
+        public string Id { get; set; }
+        public string InvoiceNumber { get; set; }
 
+        public DateTime InvoiceDate { get; set; }
+
+        public decimal TotalAmount { get; set; }
+        public decimal DiscountAmount { get; set; }
+        public string PaymentMode { get; set; }
+        public string? ExhibitionId { get; set; }
+        public string Status { get; set; }
+
+        public List<InvoiceProductDto> Items { get; set; } = new();
+    }
     public class InvoiceItemDto
     {
         public string ProductId { get; set; }
@@ -37,7 +52,17 @@ namespace Hoya.Inventory.Domain.DTO
         public decimal Price { get; set; }
 
     }
-
+    public class InvoiceProductDto
+    {
+        public string ProductId { get; set; }
+        public string ProductName { get; set; }
+        public string Code { get; set; }
+        public string Color { get; set; }
+        public string Size { get; set; }
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
+        public decimal TotalAmount { get; set; }
+    }
     public class ReturnOrderDTO
     {
             public int Quantity { get; set; }
@@ -54,6 +79,7 @@ namespace Hoya.Inventory.Domain.DTO
         public decimal TotalExpense { get; set; }
         public int DamageCount { get; set; }
         public decimal TotalDamage { get; set; }
+        public decimal AdditionalAmount { get; set; }
     }
     public class HotSellingProductDTO
     {
